@@ -1,0 +1,65 @@
+# Production overlay:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Requires Docker Compose v2.24+ (uses `!reset`).
+#
+# Adds HTTPS via Caddy, closes the direct backend/frontend ports, enables restarts and puts the
+# public-facing containers on a dedicated network with a fixed Caddy address, so the backend can
+# trust forwarded-client headers from exactly one IP (Caddy) instead of "*".
+#
+# Network layout
+#   edge     (172.31.250.0/24 by default)  caddy (static .10) <-> backend, frontend
+#   default  postgres, migrate, backend    (the database is NOT reachable from caddy/frontend)
+# If that subnet clashes with your host/VPN, set EDGE_SUBNET and CADDY_IP in .env.
+services:
+  postgres:
+    restart: unless-stopped
+
+  # Note: `migrate` is intentionally not overridden. It needs only DATABASE_URL (see docker-compose.yml).
+
+  backend:
+    restart: unless-stopped
+    ports: !reset []
+    networks: [default, edge]
+    environment:
+      ENVIRONMENT: production
+      COOKIE_SECURE: "true"
+      # Trust X-Forwarded-* only from Caddy's fixed address.
+      FORWARDED_ALLOW_IPS: ${CADDY_IP:-172.31.250.10}
+
+  frontend:
+    restart: unless-stopped
+    build:
+      args:
+        # Shown on the login/legal pages; a build without a real address is refused.
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:?Set NEXT_PUBLIC_CONTACT_EMAIL to a monitored support address}
+    ports: !reset []
+    networks: [edge]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN is required}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      edge:
+        ipv4_address: ${CADDY_IP:-172.31.250.10}
+    depends_on:
+      - backend
+      - frontend
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: ${EDGE_SUBNET:-172.31.250.0/24}
+
+volumes:
+  caddy_data:
+  caddy_config:
