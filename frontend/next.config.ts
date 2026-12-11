@@ -33,6 +33,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "https://veyra-api-cbmk.onrender.com/api/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
