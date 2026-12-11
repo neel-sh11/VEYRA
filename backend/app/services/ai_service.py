@@ -156,7 +156,7 @@ async def stream_response(
         yield delta
 
 
-async def summarize_history(
+async def summarize_context(
     character: Character,
     messages: list[Message],
     existing_summary: str | None = None,
