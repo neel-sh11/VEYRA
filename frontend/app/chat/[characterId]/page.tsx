@@ -284,8 +284,7 @@ export default function ChatPage() {
 ${m.content}
 `
             ),
-          ].join("
-");
+          ].join("\n");
     const blob = new Blob([content], {
       type: format === "json" ? "application/json" : "text/markdown",
     });
