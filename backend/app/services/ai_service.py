@@ -21,11 +21,11 @@ class AIProviderError(RuntimeError):
     pass
 
 
-class ContentModeratedError(Exception):
+class ContentModerationError(Exception):
     """The moderation model flagged the content. Caller is expected to surface a friendly message."""
 
 
-class ModerationUnavailableError(RuntimeError):
+class ModerationServiceError(RuntimeError):
     """Moderation could not be performed for a non-transient reason (bad credentials, invalid
     request/model, missing configuration, exhausted billing quota). Never fails open."""
 
@@ -199,12 +199,12 @@ def _is_transient_moderation_error(exc: Exception) -> bool:
 
 
 async def check_moderation(text: str) -> None:
-    """Raise ContentModeratedError if `text` is flagged.
+    """Raise ContentModerationError if `text` is flagged.
 
     * Disabled (`ENABLE_MODERATION=false`): no API request is made.
     * Transient provider failure: logged (class name only, never the content) and the request is
       allowed, so a moderation outage cannot take down your app.
-    * Permanent failure: raises ModerationUnavailableError; the caller must fail safely, not open.
+    * Permanent failure: raises ModerationServiceError; the caller must fail safely, not open.
     * A single bounded request is made (10 s timeout); there is no extra retry loop here.
     """
     if not get_settings().enable_moderation:
@@ -212,7 +212,7 @@ async def check_moderation(text: str) -> None:
     try:
         provider = get_provider()
     except AIProviderError as exc:
-        raise ModerationUnavailableError("Content moderation is not configured") from exc
+        raise ModerationServiceError("Content moderation is not configured") from exc
     try:
         result = await provider.client.moderations.create(
             model=MODERATION_MODEL,
@@ -228,9 +228,9 @@ async def check_moderation(text: str) -> None:
             type(exc).__name__,
             getattr(exc, "status_code", None),
         )
-        raise ModerationUnavailableError("Content moderation request failed") from exc
+        raise ModerationServiceError("Content moderation request failed") from exc
     results = getattr(result, "results", None)
     if not results:
-        raise ModerationUnavailableError("Content moderation returned an unexpected response")
+        raise ModerationServiceError("Content moderation returned an unexpected response")
     if any(getattr(entry, "flagged", False) for entry in results):
-        raise ContentModeratedError("Content was flagged by moderation")
+        raise ContentModerationError("Content was flagged by moderation")
