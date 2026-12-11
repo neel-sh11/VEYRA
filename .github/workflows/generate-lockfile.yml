@@ -1,0 +1,34 @@
+name: Generate frontend lockfile
+
+# One-time helper (and for deliberate dependency updates): run it from the Actions tab.
+# It creates frontend/package-lock.json from the existing package.json using Node 22 and
+# opens a pull request. It does not change package.json or upgrade anything on its own.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Resolve dependencies exactly as declared in package.json
+        working-directory: frontend
+        run: npm install --package-lock-only --no-audit --no-fund
+      - name: Verify the lockfile installs reproducibly
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/frontend-lockfile
+          title: "chore: add frontend/package-lock.json"
+          commit-message: "chore: add frontend/package-lock.json"
+          add-paths: frontend/package-lock.json
+          body: Generated with Node 22 from the existing package.json (no version changes).

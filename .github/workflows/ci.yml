@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: ai_character_platform_test
+          POSTGRES_USER: persona
+          POSTGRES_PASSWORD: test-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U persona -d ai_character_platform_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DATABASE_URL: postgresql+psycopg://persona:test-password@localhost:5432/ai_character_platform_test
+      AUTH_SECRET: ci-test-secret-that-is-at-least-32-characters-long
+      OPENAI_API_KEY: test-key-mocked-in-unit-tests
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - name: Install backend dependencies
+        working-directory: backend
+        run: pip install -r requirements-dev.txt
+      - name: Apply migrations to an empty database (0005 -> head)
+        run: alembic -c alembic.ini upgrade head
+      - name: Migrations are reversible
+        run: |
+          alembic -c alembic.ini downgrade base
+          alembic -c alembic.ini upgrade head
+      - name: Run pytest
+        working-directory: backend
+        run: pytest -q tests
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Reproducible install; fails if package-lock.json is missing or out of sync.
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+        run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Backup script syntax
+        run: bash -n deploy/backup-postgres.sh
+      - name: Validate production compose configuration
+        env:
+          POSTGRES_PASSWORD: ci-placeholder
+          AUTH_SECRET: ci-placeholder-secret-ci-placeholder-secret
+          OPENAI_API_KEY: ci-placeholder
+          DOMAIN: example.com
+          NEXT_PUBLIC_CONTACT_EMAIL: support@your-domain.example
+        run: docker compose -f docker-compose.yml -f docker-compose.prod.yml config --quiet
+      - name: Build backend image
+        run: docker build -f backend/Dockerfile -t persona-backend .
+      - name: Build frontend image
+        run: docker build -t persona-frontend ./frontend

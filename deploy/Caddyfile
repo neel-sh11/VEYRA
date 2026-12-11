@@ -1,0 +1,19 @@
+# Single public origin: /api/* goes to FastAPI, everything else to Next.js.
+# Same-origin means no CORS surprises and first-party cookies. Caddy obtains and renews
+# the TLS certificate automatically; DOMAIN must already point at this server.
+# Caddy does not trust client-supplied X-Forwarded-* headers (no trusted_proxies configured): it
+# replaces them with the real connecting address, which is what the backend then reads.
+{$DOMAIN} {
+	encode zstd gzip
+
+	@api path /api/*
+	handle @api {
+		reverse_proxy backend:8000 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+}

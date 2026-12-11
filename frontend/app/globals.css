@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf8f5;
+  --surface: #f3efea;
+  --surface-2: #eae4dc;
+  --surface-elevated: #ffffff;
+  --text: #1f1d1a;
+  --text-muted: #6b655d;
+  --text-subtle: #91897f;
+  --border: #e2dbd1;
+  --border-strong: #d0c6b9;
+  --accent: #c26d4a;
+  --accent-hover: #ad5d3c;
+  --accent-soft: rgba(194, 109, 74, 0.12);
+  --accent-fg: #ffffff;
+  --danger: #c04a3e;
+  --danger-soft: rgba(192, 74, 62, 0.1);
+  --shadow-sm: 0 1px 2px rgba(31, 29, 26, 0.05);
+  --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.07);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141311;
+  --surface: #1c1a17;
+  --surface-2: #25221e;
+  --surface-elevated: #211e1a;
+  --text: #f5f2ec;
+  --text-muted: #a39c92;
+  --text-subtle: #78726a;
+  --border: #2e2a25;
+  --border-strong: #3e3831;
+  --accent: #d49553;
+  --accent-hover: #e0a465;
+  --accent-soft: rgba(212, 149, 83, 0.14);
+  --accent-fg: #141311;
+  --danger: #e06b5f;
+  --danger-soft: rgba(224, 107, 95, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+[data-accent="amber"][data-theme="light"] {
+  --accent: #b87d3b;
+  --accent-hover: #a16b2e;
+  --accent-soft: rgba(184, 125, 59, 0.13);
+}
+
+[data-accent="terracotta"][data-theme="dark"] {
+  --accent: #d97e5b;
+  --accent-hover: #e58e6d;
+  --accent-soft: rgba(217, 126, 91, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+
+.surface-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.surface-card-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.input-field {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.input-field::placeholder {
+  color: var(--text-subtle);
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+/* iOS Safari zooms the page when focusing inputs smaller than 16px. */
+@media (max-width: 767px) {
+  .input-field {
+    font-size: 16px;
+  }
+}
