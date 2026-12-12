@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { login } from "@/lib/api";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -34,7 +34,9 @@ export default function LoginPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md items-center px-4">
       <form onSubmit={(e) => void submit(e)} className="surface-card w-full p-7">
-        <p className="text-xs font-medium uppercase tracking-widest text-[var(--accent)]">Persona</p>
+        <p className="text-xs font-medium uppercase tracking-widest text-[var(--accent)]">
+          {SITE_NAME}
+        </p>
         <h1 className="font-editorial mt-1 text-3xl">Welcome back</h1>
         <p className="mt-1.5 text-sm text-[var(--text-muted)]">Continue your conversations.</p>
         <div className="mt-6 space-y-4">
