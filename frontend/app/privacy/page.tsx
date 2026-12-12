@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL, LEGAL_UPDATED, OPERATOR_NAME, SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, LEGAL_UPDATED, OPERATOR_NAME } from "@/lib/site";
 
-export const metadata: Metadata = { title: `Privacy Policy — ${SITE_NAME}` };
+export const metadata: Metadata = { title: "Privacy Policy" };
 
 const sections: { title: string; body: string[] }[] = [
   {
@@ -21,7 +21,7 @@ const sections: { title: string; body: string[] }[] = [
   {
     title: "Who receives it",
     body: [
-      "Your messages, the character definition and the conversation summary are sent to our AI provider (OpenAI) to produce replies, under that provider's own data terms. Our hosting and database providers process data on our behalf. We disclose data when required by law.",
+      "Your messages, the character definition and the conversation summary are sent to our AI provider (Google Gemini) to produce replies, under that provider's own data terms. Our hosting and database providers process data on our behalf. We disclose data when required by law.",
     ],
   },
   {
