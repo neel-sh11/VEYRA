@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { getAuthConfig, register } from "@/lib/api";
+import { SITE_NAME } from "@/lib/site";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -66,7 +67,9 @@ export default function RegisterPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md items-center px-4">
       <form onSubmit={(e) => void submit(e)} className="surface-card w-full p-7">
-        <p className="text-xs font-medium uppercase tracking-widest text-[var(--accent)]">Persona</p>
+        <p className="text-xs font-medium uppercase tracking-widest text-[var(--accent)]">
+          {SITE_NAME}
+        </p>
         <h1 className="font-editorial mt-1 text-3xl">Create your account</h1>
         <p className="mt-1.5 text-sm text-[var(--text-muted)]">
           Save favorites, custom characters, and persistent chats.
