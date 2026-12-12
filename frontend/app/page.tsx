@@ -7,6 +7,7 @@ import Avatar from "@/components/Avatar";
 import { useAuth } from "@/components/AuthProvider";
 import CharacterCard from "@/components/CharacterCard";
 import { getCharacters, getConversations } from "@/lib/api";
+import { SITE_NAME } from "@/lib/site";
 import type { Character, Conversation } from "@/types";
 
 export default function HomePage() {
@@ -67,7 +68,7 @@ export default function HomePage() {
       <section className="grid gap-8 lg:grid-cols-[1.25fr_0.95fr] lg:items-center">
         <div>
           <p className="text-xs font-medium uppercase tracking-widest text-[var(--accent)]">
-            {user ? `Welcome back, ${user.display_name}` : "Persona AI Platform"}
+            {user ? `Welcome back, ${user.display_name}` : `${SITE_NAME} AI Platform`}
           </p>
           <h1 className="font-editorial mt-2 text-4xl leading-tight tracking-tight sm:text-5xl">
             Conversations with characters that remember.
