@@ -96,7 +96,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           className="flex items-center gap-2 font-editorial text-2xl tracking-tight text-[var(--text)]"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-sans font-semibold text-[var(--accent-fg)]">
-            P
+            V
           </span>
           {!collapsed && <span>Persona</span>}
         </Link>
