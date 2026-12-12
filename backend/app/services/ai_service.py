@@ -146,9 +146,10 @@ async def stream_response(
     summary: str | None = None,
     model: str | None = None,
     usage: StreamUsage | None = None,
+    user_local_time: str | None = None,
 ) -> AsyncIterator[str]:
     async for delta in get_provider().stream(
-        build_system_prompt(character, summary),
+        build_system_prompt(character, summary, user_local_time=user_local_time),
         messages,
         model=model,
         usage=usage,
