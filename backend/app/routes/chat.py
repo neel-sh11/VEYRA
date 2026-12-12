@@ -512,6 +512,7 @@ async def chat(
                 turn.summary,
                 model=turn.selected_model,
                 usage=usage,
+                user_local_time=payload.user_local_time,
             ):
                 full.append(delta)
                 yield f"data: {json.dumps({'type': 'delta', 'content': delta}, ensure_ascii=False)}\n\n"
