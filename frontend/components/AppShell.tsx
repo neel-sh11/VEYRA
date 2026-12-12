@@ -25,6 +25,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { useTheme } from "@/components/ThemeProvider";
 import { useToast } from "@/components/ToastProvider";
 import { deleteConversation, getConversations } from "@/lib/api";
+import { SITE_NAME } from "@/lib/site";
 import type { Conversation } from "@/types";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -98,7 +99,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-sans font-semibold text-[var(--accent-fg)]">
             V
           </span>
-          {!collapsed && <span>Persona</span>}
+          {!collapsed && <span>{SITE_NAME}</span>}
         </Link>
         <button
           type="button"
@@ -324,7 +325,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <Menu className="h-5 w-5" />
           </button>
           <Link href="/" className="font-editorial text-xl">
-            Persona
+            {SITE_NAME}
           </Link>
           <button
             type="button"
