@@ -38,7 +38,7 @@ export default function SettingsPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "persona-data-export.json";
+      a.download = "veyra-data-export.json";
       a.click();
       URL.revokeObjectURL(url);
       notify("Data export downloaded");
