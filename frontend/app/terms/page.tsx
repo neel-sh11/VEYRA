@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CONTACT_EMAIL, LEGAL_UPDATED, OPERATOR_NAME, SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = { title: `Terms of Service — ${SITE_NAME}` };
+export const metadata: Metadata = { title: "Terms of Service" };
 
 const sections: { title: string; body: string[] }[] = [
   {
@@ -34,7 +34,7 @@ const sections: { title: string; body: string[] }[] = [
   {
     title: "5. AI providers",
     body: [
-      "Messages are sent to a third-party AI provider (currently OpenAI) to generate replies. Do not share sensitive personal data, passwords or confidential information in chats.",
+      "Messages are sent to a third-party AI provider (currently Google Gemini) to generate replies. Do not share sensitive personal data, passwords or confidential information in chats.",
     ],
   },
   {
