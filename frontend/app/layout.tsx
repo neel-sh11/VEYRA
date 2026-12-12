@@ -16,16 +16,20 @@ const serif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Persona — AI Character Conversations", template: `%s · ${SITE_NAME}` },
-  description: "A warm, modern AI character platform with persistent memory and thoughtful voices.",
+  title: { default: `${SITE_NAME} — AI Character Conversations`, template: `%s · ${SITE_NAME}` },
+  description: "VEYRA is a warm, modern AI character platform with persistent memory and thoughtful voices.",
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: "Persona — AI Character Conversations",
-    description: "Chat with thoughtful AI characters that remember your conversations.",
+    title: `${SITE_NAME} — AI Character Conversations`,
+    description: "Chat with thoughtful AI characters on VEYRA that remember your conversations.",
   },
-  twitter: { card: "summary", title: "Persona — AI Character Conversations" },
+  twitter: {
+    card: "summary",
+    title: `${SITE_NAME} — AI Character Conversations`,
+    description: "Chat with thoughtful AI characters on VEYRA that remember your conversations.",
+  },
 };
 
 export const viewport: Viewport = {
