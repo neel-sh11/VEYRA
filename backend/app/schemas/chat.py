@@ -10,6 +10,7 @@ class ChatRequest(BaseModel):
     request_id: str = Field(min_length=8, max_length=80)
     retry_message_id: int | None = Field(default=None, gt=0)
     model: str | None = Field(default=None, max_length=100)
+    user_local_time: str | None = Field(default=None, max_length=120)
 
     @field_validator("message")
     @classmethod
@@ -18,6 +19,14 @@ class ChatRequest(BaseModel):
         if not value:
             raise ValueError("Message cannot be empty")
         return value
+
+    @field_validator("user_local_time")
+    @classmethod
+    def clean_user_local_time(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
 
 
 class MessageUpdateRequest(BaseModel):
